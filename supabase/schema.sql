@@ -659,3 +659,33 @@ create policy "read own invoices"
   using (
     customer_id in (select public.current_customer_ids())
   );
+
+-- ----------------------------------------------------------------------------
+-- Undocumented columns found live (recorded 2026-12-01)
+--
+-- These exist in the production database but were never written into this
+-- file; they match the deferred card-surcharge / card auto-pay exploration and
+-- are not used by any code yet. Recorded here so this file matches reality.
+-- ----------------------------------------------------------------------------
+
+alter table public.app_settings
+  add column if not exists card_fee_percent numeric not null default 0;
+do $$ begin
+  if not exists (select 1 from pg_constraint where conname = 'app_settings_card_fee_percent_check') then
+    alter table public.app_settings
+      add constraint app_settings_card_fee_percent_check
+      check (card_fee_percent >= 0 and card_fee_percent <= 100);
+  end if;
+end $$;
+
+alter table public.customers
+  add column if not exists autopay_method text,
+  add column if not exists autopay_card_brand text,
+  add column if not exists autopay_card_last4 text;
+do $$ begin
+  if not exists (select 1 from pg_constraint where conname = 'customers_autopay_method_check') then
+    alter table public.customers
+      add constraint customers_autopay_method_check
+      check (autopay_method = any (array['ach', 'card']));
+  end if;
+end $$;

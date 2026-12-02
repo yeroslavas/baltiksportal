@@ -40,6 +40,9 @@ In the Supabase dashboard, open **SQL Editor → New query**, paste the contents
 [`supabase/schema.sql`](supabase/schema.sql), and run it. This creates the
 `customers`, `products`, and `customer_pricing` tables plus Row Level Security policies.
 
+Later schema changes are Supabase CLI migrations in `supabase/migrations/`,
+applied with `npx supabase db push` (see docs/ROADMAP.md).
+
 ### 3. Create your admin login
 
 The admin needs a Supabase auth account. Either:
@@ -128,7 +131,8 @@ gitignored — the canonical copies live in Storage.
 ## Project layout
 
 ```
-supabase/schema.sql            # DB tables + RLS — run in Supabase
+supabase/schema.sql            # full DB schema reference (tables + RLS)
+supabase/migrations/           # schema changes, applied with `supabase db push`
 scripts/create-admin.mjs       # bootstrap the first admin auth user
 src/proxy.ts                   # session refresh + route protection (Next 16 "proxy")
 src/lib/

@@ -31,9 +31,15 @@ npm run dev
 `SUPABASE_SERVICE_ROLE_KEY`, `ADMIN_EMAILS`. Also gitignored and local-only:
 `data/*.csv` (real customer/pricing data) and `data/credentials.csv`.
 
-`supabase/schema.sql` is the full DB schema — safe to re-run in the Supabase SQL
-editor. DDL/grants can't run through the API, so schema changes are applied
-there by hand.
+**Schema changes use Supabase CLI migrations (since 2026-12-01).** Each change
+is a new file `supabase/migrations/<timestamp>_<name>.sql`, applied with
+`npx supabase db push` (the repo is linked to the production project; check
+first with `npx supabase migration list --remote`). Apply a migration *before*
+merging code that depends on it, since `main` auto-deploys.
+`20261201000000_baseline.sql` records the schema as it stood at the switch and
+was marked applied with `migration repair`; it is never run. `supabase/schema.sql`
+stays as a readable full-schema reference: update it alongside each migration.
+Older hand-pasted deltas live in `supabase/legacy-sql/`.
 
 ## Architecture & conventions
 
