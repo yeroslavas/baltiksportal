@@ -12,6 +12,7 @@ const NAV = [
   { href: "/admin/standing-orders", label: "Standing Orders" },
   { href: "/admin/invoices", label: "Invoices" },
   { href: "/admin/reporting", label: "Reporting" },
+  { href: "/admin/website/flyer", label: "Flyer" },
   { href: "/admin/utilities", label: "Utilities" },
 ];
 
