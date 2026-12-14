@@ -16,8 +16,8 @@ Flex storefront today: 7 categories (Office Hero Packs, Bagged Bagels, Cream Che
 | Topic | Decision |
 |---|---|
 | Volume | ~10 orders/day now; must scale as the business grows |
-| Locations | **3 now, easy to add more.** Admin-managed data, never hard-coded |
-| Fulfillment | **Delivery always from one central hub; pickup at the chosen store** |
+| Locations | **2 active stores: 6801 Forest Hill Ave and 2202 Jefferson Ave, Richmond.** More coming, including a **new central hub** (handles both delivery and pickup). Admin-managed data, never hard-coded |
+| Fulfillment | **Delivery always from one central hub; pickup at the chosen store.** Current hub: **6801 Forest Hill Ave** (Jefferson = pickup only) |
 | Delivery fee | **Flat** fee (keep as today) |
 | Delivery area | **Max drive time** from the hub (e.g. ~20–30 min, setting TBD) |
 | Checkout | Guest checkout OK, but always collect name, email, phone, address |
@@ -59,6 +59,12 @@ Admin **Locations** page. Each location has:
 Adding a store automatically adds it to the checkout store picker, the daily print-out, admin filters, reporting and the manager's view.
 
 Routing: pickup → the chosen store. Delivery → the hub (the customer never picks).
+
+### Moving the hub (planned)
+A new central delivery hub is coming. It will handle **both delivery and pickup** (hub on + pickup on), so it also appears in the store picker like any other store. Moving the hub must be a setting change, not a code change:
+- The hub assignment has an **effective date**. Delivery orders are routed by **delivery date**: orders for dates before the switch stay with the old hub, orders on or after it go to the new hub. That includes orders placed weeks in advance.
+- The delivery area (drive time) is measured from whichever hub is in effect on the delivery date. Addresses near the edge may come into or fall out of range when the hub moves.
+- The hub's prep sheet and driver run sheet follow the same rule.
 
 ### Delivery area by drive time
 - Google Places address autocomplete at checkout, plus Google Routes drive time from the hub.
@@ -122,7 +128,7 @@ Toast's docs list order **creation** (POST /orders) as available only to **partn
 
 ## 11. Open questions
 
-1. Names and addresses of the 3 stores; which is the delivery hub (Forest Hill?)
+1. ~~Current hub?~~ **Answered: 6801 Forest Hill Ave is the current hub** (delivery + pickup); Jefferson Ave is pickup only. Still open: rough timing for the new central hub.
 2. Hours and cutoff: shared across stores or different? Cutoff time? Longer lead time for big orders?
 3. Full catering menu available for pickup at every store?
 4. Starting max drive time for delivery; delivery fee amount
